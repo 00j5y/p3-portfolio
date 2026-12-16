@@ -1,0 +1,30 @@
+{
+  "name": "Mon portfolio",
+  "profile": [
+    {
+      "title": "À propos",
+      "description": "Présentation à compléter."
+    }
+  ],
+  "experience": [
+    {
+      "title": "Expérience",
+      "description": "Parcours à compléter."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Projet exemple",
+      "description": "Remplacer par une description.",
+      "tags": [
+        "Tech"
+      ]
+    }
+  ],
+  "passions": [
+    {
+      "title": "Loisirs",
+      "description": "Centres d’intérêt à compléter."
+    }
+  ]
+}

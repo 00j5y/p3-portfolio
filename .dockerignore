@@ -1,0 +1,11 @@
+data
+media
+portfolio.json
+.env*
+.git
+__pycache__
+*.zip
+node_modules
+.next
+*.private.json
+portfolio-import*.json

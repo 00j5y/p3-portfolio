@@ -1,0 +1,12 @@
+/data/
+/media/
+/portfolio.json
+/.env*
+__pycache__/
+*.zip
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+*.private.json
+portfolio-import*.json
