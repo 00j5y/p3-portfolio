@@ -38,14 +38,7 @@ nav button[data-current] svg { transform: none; }
 nav button[data-current] .menu-ink { color: #030303; }
 nav button[data-current] .menu-slice { opacity: 1; }
 
-.preview {
-  position: fixed; z-index: 2; right: 4%; top: 41%; width: 24%;
-  pointer-events: none; animation: swim .25s ease-out;
-  text-shadow: 0 1px 5px #061876; overflow-wrap: anywhere;
-}
 .kicker { color: #94f5ff; text-transform: uppercase; font-size: .75rem; letter-spacing: .16em; font-weight: 800; }
-.preview h2 { margin: .25rem 0; font-size: clamp(1.2rem, 2.4vw, 2.5rem); font-weight: 750; line-height: 1.1; }
-.preview p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; line-height: 1.5; }
 .hint { position: fixed; right: 3vw; bottom: 3svh; z-index: 4; font-weight: 750; text-shadow: 0 2px 3px #010542; }
 .hint span:last-child { display: none; }
 @media (hover: none) {
@@ -60,7 +53,6 @@ nav button[data-current] .menu-slice { opacity: 1; }
 }
 .detail h1 { margin: .25rem 0 1.75rem; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 750; }
 .detail button { margin-bottom: 2rem; color: #abf4ff; font-weight: 650; }
-.detail button::before { content: '← '; }
 .detail button:hover, .card a { text-decoration: underline; text-underline-offset: .22em; }
 .list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1.5rem; }
 .card { border-top: 1px solid #6282a9; padding: 1.25rem 0; }
@@ -73,17 +65,13 @@ nav button[data-current] .menu-slice { opacity: 1; }
   video { object-position: 23% center; }
   .veil { z-index: 4; background: linear-gradient(90deg, transparent 8%, #06277dcc 38%, #06277dba 62%, #0237a74f 80%, transparent); }
   nav { width: min(195vw, 127svh); top: 45%; left: 56%; }
-  .preview { z-index: 5; top: auto; bottom: 9svh; right: 6%; width: 74%; text-align: right; }
-  .preview h2 { font-size: 1.2rem; }
-  .preview p { font-size: .86rem; -webkit-line-clamp: 2; }
   .rail { top: 20%; font-size: 24vw; clip-path: none; }
   .hint { font-size: .78rem; right: 6%; }
   .detail { margin: 1rem auto; }
 }
 @media (max-height: 480px) {
   .badge { margin-top: 3svh; padding: .35em .6em; font-size: .85rem; }
-  .hint, .preview p { font-size: .75rem; }
-  .preview p { -webkit-line-clamp: 2; }
+  .hint { font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -127,3 +115,46 @@ nav button[data-current] .menu-slice { opacity: 1; }
 .editor .project-inputs summary { cursor: pointer; font-weight: 650; }
 .editor .project-inputs .image-inputs { border-top: 1px solid #66819f; margin-top: .85rem; padding-top: .85rem; }
 .editor .project-input-help { margin-top: .6rem; color: #bdd2e6; font-size: .9rem; }
+
+/* The public section is projected into the scene instead of rendering a detached summary. */
+.portfolio-stage { --dive: .34s cubic-bezier(.18,.7,.24,1); --preview-offset: min(9vw, 8rem); --preview-y: max(8rem, 19svh); }
+.portfolio-stage .scene { z-index: 0; }
+.portfolio-stage .veil { z-index: 1; }
+.section-viewport { position: relative; z-index: 6; }
+.section-viewport:not([data-view="open"]) {
+  position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none;
+}
+.section-layer {
+  animation: none; transform-origin: 0 0;
+  transition: transform var(--dive), opacity .24s ease, background-color .24s ease;
+}
+.section-viewport:not([data-view="open"]) .section-layer {
+  margin-top: var(--preview-y);
+  transform: translate(var(--preview-offset), 0) rotate(-5deg) scale(.86);
+  background-color: #12235e72;
+  opacity: .8;
+}
+.section-viewport[data-view="idle"] .section-layer { opacity: 0; }
+.section-viewport:not([data-view="open"]) .section-layer::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent 21%, #102bb08c 52%, transparent 76%);
+}
+.section-viewport:not([data-view="open"]) .menu-return { visibility: hidden; }
+.portfolio-stage[data-view="preview"] .hair,
+.portfolio-stage[data-view="open"] .hair {
+  clip-path: none; opacity: .57;
+  mask-image: linear-gradient(103deg, #000 0%, #000 19%, #000a 38%, #0008 58%, #0004 84%, #0005);
+}
+.menu-layer {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  transition: translate var(--dive), opacity .22s ease;
+}
+.menu-layer[inert] { opacity: 0; translate: 6vw -1rem; }
+.menu-layer[inert] button { pointer-events: none; }
+@media (max-aspect-ratio: 6/5) {
+  .portfolio-stage { --preview-offset: 3vw; --preview-y: max(6rem, 16svh); }
+  .section-viewport:not([data-view="open"]) .section-layer { transform: translate(var(--preview-offset), 0) rotate(-5deg) scale(.9); }
+  .portfolio-stage[data-view="preview"] .hair {
+    mask-image: linear-gradient(90deg, #000c 0%, #0009 48%, #0004 100%);
+  }
+}
