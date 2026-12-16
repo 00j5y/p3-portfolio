@@ -1,4 +1,4 @@
-import {NextRequest,NextResponse} from 'next/server';import {cookie,issue,options,passwordMatches,sameOrigin,valid} from '../../../lib/auth';import {clean} from '../../../lib/content';import {readDraft,save} from '../../../lib/store';
+import {NextRequest,NextResponse} from 'next/server';import {cookie,issue,options,passwordMatches,sameOrigin,valid} from '../../../lib/auth';import {clean,ContentValidationError} from '../../../lib/content';import {readDraft,save} from '../../../lib/store';
 export const dynamic='force-dynamic';const json=(v:unknown,status=200)=>NextResponse.json(v,{status,headers:{'Cache-Control':'no-store'}});
 let failures=0,windowStart=0;const limit=8,windowMs=5*60e3;
 export async function GET(r:NextRequest){if(!valid(r.cookies.get(cookie)?.value))return json({error:'Non autorisé'},401);return json(await readDraft());}
@@ -6,5 +6,5 @@ export async function POST(r:NextRequest){if(!sameOrigin(r)||!r.headers.get('con
 if(b.action==='login'){if(Date.now()-windowStart>windowMs){windowStart=Date.now();failures=0;}if(failures>=limit)return json({error:'Trop de tentatives. Réessayez dans quelques minutes.'},429);failures++;if(!await passwordMatches(b.password))return json({error:'Mot de passe incorrect'},401);failures=0;const o=json({ok:true});o.cookies.set(cookie,issue(),options);return o;}
 if(!valid(r.cookies.get(cookie)?.value))return json({error:'Non autorisé'},401);
 if(b.action==='logout'){const o=json({ok:true});o.cookies.set(cookie,'',{...options,maxAge:0});return o;}
-if(!['draft','publish'].includes(b.action))return json({error:'Action inconnue'},400);let content;try{content=clean(b.content)}catch{return json({error:'Vérifiez les titres, descriptions et liens.'},400)}await save(content,b.action==='publish');return json({ok:true});
+if(!['draft','publish'].includes(b.action))return json({error:'Action inconnue'},400);let content;try{content=clean(b.content)}catch(error){return json({error:error instanceof ContentValidationError ? error.message : 'Vérifiez les titres, descriptions et liens.'},400)}await save(content,b.action==='publish');return json({ok:true});
 }catch(e){console.error(e instanceof SyntaxError?'Invalid JSON':'Admin request error');return json({error:'Requête impossible'},e instanceof SyntaxError?400:500)}}
