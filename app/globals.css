@@ -10,3 +10,6 @@ nav{z-index:5;position:relative;display:grid;align-content:center;justify-items:
 nav button[data-current],nav button:focus-visible{color:#080a13;text-shadow:none}nav button[data-current]::after,nav button:focus-visible::after{content:attr(data-caption);position:absolute;inset:0;padding:inherit;color:#ed2d23;clip-path:polygon(0 76%,100% 36%,100% 100%,0 100%);pointer-events:none}
 
 .rail{left:-1.6vw;bottom:0;line-height:.77;font-size:clamp(7.5rem,15vw,15rem);color:#020307;letter-spacing:-.10em;text-shadow:none}.badge{margin-left:13vw}nav button{transition:color .14s ease,filter .14s ease}nav button::before{transition:opacity .15s ease}@media(max-width:740px){.badge{margin-left:8vw}}
+
+/* Keep preview copy clear of the tilted menu without covering the background. */
+@media(min-width:741px){nav{margin-left:34%} nav button{font-size:clamp(1.7rem,4.2vw,5.6rem)} .preview{padding:7vh 2vw 6vh 45vw;right:3%} .preview p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere} .preview h2{font-size:clamp(1.2rem,2.4vw,2.5rem);overflow-wrap:anywhere}}
