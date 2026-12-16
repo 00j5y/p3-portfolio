@@ -18,6 +18,22 @@
       "description": "Remplacer par une description.",
       "tags": [
         "Tech"
+      ],
+      "slug": "projet-exemple",
+      "caseStudy": {
+        "problem": "Quel problème le projet résout-il ?",
+        "use": "Comment l’outil est-il utilisé ?",
+        "contribution": "Qu’avez-vous réalisé ?",
+        "tech": "Pourquoi ces choix techniques ?",
+        "evidence": "Quel résultat peut-on vérifier ?",
+        "status": "Prototype"
+      },
+      "screenshots": [
+        {
+          "file": "projet-exemple/vue.webp",
+          "alt": "Vue d’ensemble de l’interface d’exemple",
+          "caption": "Remplacer par la légende de votre capture."
+        }
       ]
     }
   ],

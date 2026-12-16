@@ -25,3 +25,19 @@ Next.js / React / TypeScript / Tailwind, PostgreSQL, Docker Compose. Les rubriqu
 Importez votre JSON dans l'éditeur si souhaité. Enregistrer un brouillon ne change pas la page publique ; publier copie la version éditée. Les données, les vidéos et les secrets restent hors Git. Les contenus publiés sont visibles aux visiteurs : n'y publiez que ce que vous souhaitez partager.
 
 Vidéo facultative à monter dans `media/background.mp4`. Le décor de référence est disponible sur le [site officiel Atlus](https://p3re.jp/en/resources/img/top/fv_movie2_1aaf21a0de60678450744da0dbaf9ef4.mp4) ; il n'est pas redistribué et le site ne le charge pas automatiquement. Vérifiez vos droits avant une diffusion publique. Sans fichier, un fond graphique intégré reste visible.
+
+## Études de cas et captures
+
+Dans **Paramètres → Projets**, ouvrez **Étude de cas et captures** pour compléter une fiche. Les champs habituels restent valables et les anciennes entrées fonctionnent sans migration. La page d’un projet peut être partagée via son lien `/projets/<identifiant>`. Un identifiant de lien explicite (facultatif, minuscules, chiffres et tirets) le conserve même si vous renommez le projet.
+
+Vous pouvez aussi importer un JSON. Dans une entrée de `projects`, les propriétés facultatives sont :
+
+- `slug` pour l’identifiant du lien.
+- `caseStudy` pour les textes `problem`, `use`, `contribution`, `tech`, `evidence` et `status`.
+- `screenshots` pour les captures. Chaque capture a un `file` relatif, une description d’image `alt` et, si utile, une légende `caption`. Voir `portfolio.example.json`.
+
+Copiez les captures dans `media/projects/` sur le serveur, sans les ajouter à Git. Par exemple, `media/projects/projet-exemple/vue.webp` se référence par `projet-exemple/vue.webp`. Utilisez des minuscules, chiffres, tirets ou underscores, et une extension `.jpg`, `.jpeg`, `.png`, `.webp` ou `.avif`. Maximum 8 captures par projet et 12 Mio par fichier. Docker Compose monte déjà le répertoire en lecture seule. La variable facultative `PORTFOLIO_PROJECT_MEDIA` permet de changer le chemin dans le conteneur (par défaut `/media/projects`).
+
+Seules les images référencées par les projets **publiés** sont servies. Préparez des captures à partager publiquement : retirez les informations privées ou les secrets avant de les publier.
+
+Tests des règles d’import et des identifiants : `npm test` (Node 24, comme dans le conteneur).
